@@ -10,7 +10,6 @@ from collections import namedtuple
 from contextlib import AsyncExitStack
 from typing import Any, Callable, Optional, Tuple, Union
 
-from async_timeout import timeout
 from tenacity import (
     after_log,
     before_log,
@@ -254,7 +253,7 @@ class _AsyncCommunicator:
         retries = 0
         while retries < _MAX_CONNECTION_RETRIES:
             try:
-                async with self._lock, timeout(_TIMEOUT):
+                async with self._lock, asyncio.timeout(_TIMEOUT):
                     if self.is_connected:
                         if self._writer.is_closing():  # type: ignore
                             _LOGGER.debug(
@@ -309,7 +308,7 @@ class _AsyncCommunicator:
 
             _LOGGER.debug("%s: Reading message", self.host)
             try:
-                async with timeout(_TIMEOUT):
+                async with asyncio.timeout(_TIMEOUT):
                     data = await self._reader.read(100)
                 _LOGGER.debug("%s: Got reply, %s", self.host, str(data))
                 self._last_time_stamp = time.time()
