@@ -7,21 +7,15 @@ name = "aiokef"
 description = "Asyncio Python API for KEF speakers"
 authors = [{ name = "Bas Nijholt", email = "bas@nijho.lt" }]
 dependencies = [
-    "typing-extensions; python_version < '3.8'",
-    "async-timeout",
     "tenacity",
 ]
-requires-python = ">=3.7"
+requires-python = ">=3.11"
 dynamic = ["version"]
 license = { text = "MIT" }
 classifiers = [
     "License :: OSI Approved :: MIT License",
     "Development Status :: 4 - Beta",
     "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3.7",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Topic :: Home Automation",
 ]
@@ -83,7 +77,7 @@ line_length = 88
 
 [tool.ruff]
 line-length = 150
-target-version = "py37"
+target-version = "py311"
 select = ["B", "C", "E", "F", "W", "T", "B9"]
 ignore = [
     "T20",     # flake8-print
@@ -103,4 +97,4 @@ ignore = [
 max-complexity = 18
 
 [tool.mypy]
-python_version = "3.7"
+python_version = "3.11"
